@@ -130,7 +130,9 @@ def bytes2matrix(text):
 
 def matrix2bytes(matrix):
     """ Converts a 4x4 matrix into a 16-byte array.  """
-    return bytes(sum(matrix, []))
+    # return bytes(sum(matrix, []))
+    # GEMINI'S FIX: Use bytes concatenation instead of sum to avoid potential issues with nested lists
+    return b"".join(bytes(row) for row in matrix)
 
 def xor_bytes(a, b):
     """ Returns a new byte array with the elements xor'ed. """
